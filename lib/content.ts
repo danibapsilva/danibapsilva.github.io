@@ -64,7 +64,11 @@ export const PERSON = {
 export const STATS = [
   { value: "$1M+", label: "secured in crypto escrow", tone: "#10b981" },
   { value: "15,000+", label: "marketplace users", tone: "#f59e0b" },
-  { value: "50M+", label: "transactions a day, engine target", tone: "#3b6cf6" },
+  {
+    value: "50M+",
+    label: "transactions a day, engine target",
+    tone: "#3b6cf6",
+  },
   { value: "4", label: "card networks integrated", tone: "#8b5cf6" },
 ];
 
@@ -74,13 +78,25 @@ export const WORK: CaseStudy[] = [
     tone: "#3b6cf6",
     glyph: "card",
     title: "ISO 8583 payment processing engine",
-    blurb: "Real-time authorization and batch clearing for four card networks, built from scratch in Java 21.",
+    blurb:
+      "Real-time authorization and batch clearing for four card networks, built from scratch in Java 21.",
     role: "Software Engineering Intern",
     org: "PayNways Worldwide",
     when: "Jun to Sep 2026",
     kind: "Internship",
-    stack: ["Java 21", "WildFly", "MySQL", "Redis", "LMAX Disruptor", "ISO 8583"],
-    figures: ["~12 to 15 ms warm round trips", "50M+ transactions/day target", "4 card networks"],
+    stack: [
+      "Java 21",
+      "WildFly",
+      "MySQL",
+      "Redis",
+      "LMAX Disruptor",
+      "ISO 8583",
+    ],
+    figures: [
+      "~12 to 15 ms warm round trips",
+      "50M+ transactions/day target",
+      "4 card networks",
+    ],
     note: "This is proprietary work, so the write-up stays at the level of architecture. No code is shown.",
     problem: [
       "A card payment touches two very different paths. Authorization has to answer in milliseconds while the customer waits at the terminal. Clearing and settlement happen later, in batches, as files exchanged with each network.",
@@ -107,14 +123,18 @@ export const WORK: CaseStudy[] = [
     tone: "#10b981",
     glyph: "shield",
     title: "Autonomous escrow and blockchain platform",
-    blurb: "Automated crypto escrow for online communities: $1M+ secured for 10,000+ users.",
+    blurb:
+      "Automated crypto escrow for online communities: $1M+ secured for 10,000+ users.",
     role: "Founder and full-stack developer",
     org: "Independent",
     when: "Oct 2024 to present",
     kind: "Founder",
     stack: ["Python", "Web3.py", "MongoDB", "AWS EC2", "AWS S3", "Discord"],
     figures: ["$1M+ secured", "10,000+ users", "BTC, ETH, USDT and more"],
-    demo: { href: "/holdfast/", source: "https://github.com/danibapsilva/holdfast" },
+    demo: {
+      href: "/holdfast/",
+      source: "https://github.com/danibapsilva/holdfast",
+    },
     problem: [
       "Trades between strangers in online communities run on trust, and trust breaks: one side pays and the other disappears. Human middlemen help, but they're slow, they sleep, and they can be impersonated.",
       "The goal was an escrow that holds the funds itself, checks every payment on-chain, and releases or refunds by clear rules, so neither side has to trust the other or a person in the middle.",
@@ -128,15 +148,90 @@ export const WORK: CaseStudy[] = [
       "Blockchain hot wallets for BTC, ETH, USDT, and more, with payment validation and fraud prevention.",
       "MongoDB and AWS infrastructure for logging and automation.",
     ],
-    results: ["$1M+ in secured crypto transactions.", "10,000+ users across multiple communities."],
+    results: [
+      "$1M+ in secured crypto transactions.",
+      "10,000+ users across multiple communities.",
+    ],
     diagram: "escrow",
+  },
+  {
+    slug: "orbit",
+    tone: "#8b5cf6",
+    glyph: "orbit",
+    title: "Orbit",
+    blurb:
+      "My own phone app and the AI agents behind it: job search, school, money, and health, run by 23 scheduled jobs on AWS.",
+    role: "Personal project",
+    org: "Personal",
+    when: "2026",
+    kind: "Personal",
+    stack: [
+      "Next.js (PWA)",
+      "TypeScript",
+      "Python",
+      "AWS EC2",
+      "Playwright",
+      "Claude API",
+      "Plaid",
+      "Tailscale",
+    ],
+    figures: [
+      "24 applications sent by its agent",
+      "23 scheduled jobs on EC2",
+      "Nothing sent without my tap",
+    ],
+    problem: [
+      "School deadlines, grades, job applications, and money were spread across Canvas, Gradescope, email, job sites, and bank apps. Keeping up meant checking all of them, every day, and every job application meant typing the same answers into another form.",
+    ],
+    approach: [
+      "Everything lands in one place I already use: my Obsidian vault. A Python pipeline on AWS EC2 pulls from each source into notes and JSON, and a Next.js PWA on my phone reads and edits the vault directly.",
+      "Claude does the parts that need judgment, like reading a form, a syllabus, or a photo of a meal, and always answers as JSON checked against a schema. Plain code does everything else, so the arithmetic behind a grade or a calorie target never depends on a model.",
+    ],
+    built: [
+      "An application agent. Playwright reads Workday and Greenhouse forms, including nested dropdowns, sign-in, and multi-step flows, then answers them from my profile, saved answers, rules, and Claude. Every form waits on my phone for review, a CAPTCHA is streamed to me to solve, and nothing is submitted until I tap Submit.",
+      "Fit ranking and interview prep. Claude scores each new posting against my co-op goals, and an application that reaches an assessment or interview gets a prep note from web research and my resume.",
+      "Prompt-injection guardrails. Email, job pages, and the web are untrusted: a model that reads them gets no tools, or only web search with nothing private in its prompt. File access is limited to one folder, and the app turns away requests from its own server, so a poisoned page can't point an AI job at my data.",
+      "Grades worked out from each syllabus, money through Plaid and live prices, meals estimated from a photo against a goal that adjusts to my real pace, and a monitor for the Discord bots that run my businesses.",
+    ],
+    results: [
+      "Runs on its own: morning and evening jobs plus a sync every two minutes, deployed on every push.",
+      "24 applications sent through the agent so far, each one reviewed before it went out.",
+    ],
+    diagram: "orbit",
+    gallery: [
+      {
+        src: "/work/orbit/jobs.webp",
+        alt: "Orbit's Jobs screen: new postings ranked by fit, each with a score and a one-line reason.",
+        width: 600,
+        height: 1298,
+      },
+      {
+        src: "/work/orbit/review.webp",
+        alt: "Orbit's review screen: a filled application, each answer marked with where it came from, waiting for Submit.",
+        width: 600,
+        height: 1298,
+      },
+      {
+        src: "/work/orbit/today.webp",
+        alt: "Orbit's Today screen: the week's deadlines as dots, the weather and what to wear, countdowns, today's events, and the day's focus.",
+        width: 600,
+        height: 1298,
+      },
+      {
+        src: "/work/orbit/health.webp",
+        alt: "Orbit's Health screen: weight against the goal, the pace over the last three weeks, and Apple Health's numbers.",
+        width: 600,
+        height: 1298,
+      },
+    ],
   },
   {
     slug: "brawlmart",
     tone: "#f59e0b",
     glyph: "store",
     title: "BrawlMart digital marketplace",
-    blurb: "A marketplace for in-game services on the web and Discord, with Stripe payments and automated delivery.",
+    blurb:
+      "A marketplace for in-game services on the web and Discord, with Stripe payments and automated delivery.",
     role: "Founder and operator",
     org: "BrawlMart",
     when: "Jul 2023 to present",
@@ -156,58 +251,6 @@ export const WORK: CaseStudy[] = [
     ],
     results: ["15,000+ users across web and Discord."],
     diagram: "brawlmart",
-  },
-  {
-    slug: "orbit",
-    tone: "#8b5cf6",
-    glyph: "orbit",
-    title: "Orbit",
-    blurb: "My own phone app: school, job search, and money in one place, run by a pipeline on AWS.",
-    role: "Personal project",
-    org: "Personal",
-    when: "2026",
-    kind: "Personal",
-    stack: ["Next.js (PWA)", "TypeScript", "Python", "AWS EC2", "Playwright", "Plaid", "Claude"],
-    figures: ["Next.js PWA", "Python pipeline on EC2", "Obsidian vault as the database"],
-    problem: [
-      "School deadlines, grades, job applications, and money were spread across Canvas, Gradescope, email, job sites, and bank apps. Keeping up meant checking all of them, every day.",
-    ],
-    approach: [
-      "Everything lands in one place I already use: my Obsidian vault. A Python pipeline on AWS EC2 pulls from each source into notes and JSON, and a Next.js PWA on my phone reads and edits the vault directly.",
-    ],
-    built: [
-      "School deadlines, and my grade in each class worked out from the syllabus plus Canvas and Gradescope.",
-      "A job-application tracker with browser-automated applying (Playwright, Workday and Greenhouse), where nothing is submitted until I approve it.",
-      "Money through Plaid, and Claude-powered briefings and news.",
-    ],
-    results: ["Runs on its own: morning and evening jobs on EC2, plus a sync every few minutes."],
-    diagram: "orbit",
-    gallery: [
-      {
-        src: "/work/orbit/today.webp",
-        alt: "Orbit's Today screen: the week's deadlines as dots, the weather and what to wear, countdowns, today's events, and the day's focus.",
-        width: 600,
-        height: 1298,
-      },
-      {
-        src: "/work/orbit/due.webp",
-        alt: "Orbit's Due screen: a grade card for each class, the hours of work due each day this week, and the assignments by day.",
-        width: 600,
-        height: 1298,
-      },
-      {
-        src: "/work/orbit/countdowns.webp",
-        alt: "Orbit's Countdowns screen: live clocks to upcoming events, each on its own card.",
-        width: 600,
-        height: 1298,
-      },
-      {
-        src: "/work/orbit/news.webp",
-        alt: "Orbit's News screen: a three-line briefing, sections to filter by, and the lead story.",
-        width: 600,
-        height: 1298,
-      },
-    ],
   },
 ];
 
@@ -245,8 +288,38 @@ export const EXPERIENCE: Job[] = [
 ];
 
 export const SKILLS = [
-  { label: "Languages", tone: "#3b6cf6", items: ["Java", "Python", "C++", "C#", "TypeScript", "JavaScript", "SQL", "x86/x64 assembly"] },
-  { label: "Frameworks", tone: "#8b5cf6", items: ["React", "Next.js", "Node.js", "Express", "Tailwind", "Discord.py"] },
-  { label: "Data and cloud", tone: "#10b981", items: ["MySQL", "MongoDB", "Redis", "AWS (EC2, S3)", "Firebase"] },
-  { label: "Systems", tone: "#f59e0b", items: ["Windows internals", "Reverse engineering (Ghidra, IDA Pro, x64dbg)", "Linux", "Docker"] },
+  {
+    label: "Languages",
+    tone: "#3b6cf6",
+    items: [
+      "Java",
+      "Python",
+      "C++",
+      "C#",
+      "TypeScript",
+      "JavaScript",
+      "SQL",
+      "x86/x64 assembly",
+    ],
+  },
+  {
+    label: "Frameworks",
+    tone: "#8b5cf6",
+    items: ["React", "Next.js", "Node.js", "Express", "Tailwind", "Discord.py"],
+  },
+  {
+    label: "Data and cloud",
+    tone: "#10b981",
+    items: ["MySQL", "MongoDB", "Redis", "AWS (EC2, S3)", "Firebase"],
+  },
+  {
+    label: "Systems",
+    tone: "#f59e0b",
+    items: [
+      "Windows internals",
+      "Reverse engineering (Ghidra, IDA Pro, x64dbg)",
+      "Linux",
+      "Docker",
+    ],
+  },
 ];
