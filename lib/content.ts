@@ -160,7 +160,7 @@ export const WORK: CaseStudy[] = [
     glyph: "orbit",
     title: "Orbit",
     blurb:
-      "My own phone app and the AI agents behind it: job search, school, money, and health, run by 23 scheduled jobs on AWS.",
+      "My own phone app, browser extension, and the AI agents behind them: job search, school, money, and health, run by 39 scheduled jobs on AWS.",
     role: "Personal project",
     org: "Personal",
     when: "2026",
@@ -171,13 +171,14 @@ export const WORK: CaseStudy[] = [
       "Python",
       "AWS EC2",
       "Playwright",
+      "Chrome extension (MV3)",
       "Claude API",
       "Plaid",
       "Tailscale",
     ],
     figures: [
-      "24 applications sent by its agent",
-      "23 scheduled jobs on EC2",
+      "129 applications sent by its agent",
+      "39 scheduled jobs on EC2",
       "Nothing sent without my tap",
     ],
     problem: [
@@ -189,13 +190,14 @@ export const WORK: CaseStudy[] = [
     ],
     built: [
       "An application agent. Playwright reads Workday and Greenhouse forms, including nested dropdowns, sign-in, and multi-step flows, then answers them from my profile, saved answers, rules, and Claude. Every form waits on my phone for review, a CAPTCHA is streamed to me to solve, and nothing is submitted until I tap Submit.",
+      "A browser extension for the forms a server can't reach. Workday shows a cloud browser a bot check, so the extension reads the form in my own browser and Orbit answers it with the same engine. It adds my jobs and school, uploads my resume, and sets each value through Workday's own React handlers from a script in the page, so Workday keeps what's filled. A card on the page shows each stage, with Skip and Stop, and once I submit, Orbit records the application.",
       "Fit ranking and interview prep. Claude scores each new posting against my co-op goals, and an application that reaches an assessment or interview gets a prep note from web research and my resume.",
       "Prompt-injection guardrails. Email, job pages, and the web are untrusted: a model that reads them gets no tools, or only web search with nothing private in its prompt. File access is limited to one folder, and the app turns away requests from its own server, so a poisoned page can't point an AI job at my data.",
       "Grades worked out from each syllabus, money through Plaid and live prices, meals estimated from a photo against a goal that adjusts to my real pace, and a monitor for the Discord bots that run my businesses.",
     ],
     results: [
       "Runs on its own: morning and evening jobs plus a sync every two minutes, deployed on every push.",
-      "24 applications sent through the agent so far, each one reviewed before it went out.",
+      "129 applications sent through the agent so far, each one reviewed before it went out.",
     ],
     diagram: "orbit",
     gallery: [
@@ -218,8 +220,8 @@ export const WORK: CaseStudy[] = [
         height: 1298,
       },
       {
-        src: "/work/orbit/health.webp",
-        alt: "Orbit's Health screen: weight against the goal, the pace over the last three weeks, and Apple Health's numbers.",
+        src: "/work/orbit/fill.webp",
+        alt: "Orbit's browser extension filling a job application's My Experience step: it read the page, added room for each job and school, answered from my profile, and is filling the degree, with Skip and Stop.",
         width: 600,
         height: 1298,
       },
