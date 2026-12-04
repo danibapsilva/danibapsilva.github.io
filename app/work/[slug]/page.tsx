@@ -87,7 +87,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <header className="reveal mt-8">
         <div className="flex items-center gap-3">
-          <Glyph name={w.glyph} tone={w.tone} size={44} />
+          <Glyph name={w.glyph} tone={w.tone} size={44} mark={w.mark} />
           <p className="label">
             {w.org} · {w.when}
           </p>

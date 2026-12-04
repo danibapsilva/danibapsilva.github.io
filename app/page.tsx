@@ -77,7 +77,7 @@ export default function Home() {
                 style={{ "--tone": w.tone } as React.CSSProperties}
               >
                 <span className="flex items-start justify-between gap-3">
-                  <Glyph name={w.glyph} tone={w.tone} />
+                  <Glyph name={w.glyph} tone={w.tone} mark={w.mark} />
                   <span className="flex items-center gap-1.5">
                     {w.demo && (
                       <span className="figure figure-tone inline-flex items-center gap-1.5">

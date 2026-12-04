@@ -11,6 +11,13 @@ type BoxProps = {
   dashed?: boolean;
 };
 
+/** How wide a monospace character is, as a share of its font size (Geist Mono), with a little room to spare. */
+const CHAR_EM = 0.62;
+const PAD = 10;
+/** The font size that fits `text` in `width`: `base`, or smaller for a long line (never under 6). */
+const fit = (text: string, width: number, base: number) =>
+  Math.max(6, Math.min(base, (width - PAD) / (Math.max(text.length, 1) * CHAR_EM)));
+
 export function Box({ x, y, w, h, label, sub, strong, dashed }: BoxProps) {
   return (
     <g>
@@ -29,14 +36,14 @@ export function Box({ x, y, w, h, label, sub, strong, dashed }: BoxProps) {
         x={x + w / 2}
         y={y + h / 2 + (sub ? -3 : 3.5)}
         textAnchor="middle"
-        fontSize={11}
+        fontSize={fit(label, w, 11)}
         fontWeight={strong ? 600 : 500}
         fill="var(--ink)"
       >
         {label}
       </text>
       {sub && (
-        <text x={x + w / 2} y={y + h / 2 + 10} textAnchor="middle" fontSize={8.5} fill="var(--faint)">
+        <text x={x + w / 2} y={y + h / 2 + 10} textAnchor="middle" fontSize={fit(sub, w, 8.5)} fill="var(--faint)">
           {sub}
         </text>
       )}

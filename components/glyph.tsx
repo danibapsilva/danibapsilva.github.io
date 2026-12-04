@@ -29,8 +29,36 @@ const PATHS: Record<GlyphName, React.ReactNode> = {
   ),
 };
 
-/** A project's mark, in a soft tile of its color. */
-export function Glyph({ name, tone, size = 40 }: { name: GlyphName; tone: string; size?: number }) {
+/** A project's mark, in a soft tile of its color: its own logo when it has one (`mark`), else a drawn glyph. */
+export function Glyph({
+  name,
+  tone,
+  size = 40,
+  mark,
+}: {
+  name: GlyphName;
+  tone: string;
+  size?: number;
+  mark?: { src: string; fill?: boolean };
+}) {
+  if (mark) {
+    return (
+      <span
+        className={`grid shrink-0 place-items-center overflow-hidden rounded-xl ${mark.fill ? "" : "tone-tile"}`}
+        style={{ "--tone": tone, width: size, height: size } as React.CSSProperties}
+        aria-hidden="true"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- a static export: no image optimizer */}
+        <img
+          src={mark.src}
+          alt=""
+          width={mark.fill ? size : size * 0.55}
+          height={mark.fill ? size : size * 0.55}
+          className={mark.fill ? "h-full w-full object-cover" : "object-contain"}
+        />
+      </span>
+    );
+  }
   return (
     <span
       className="tone-tile grid shrink-0 place-items-center rounded-xl"

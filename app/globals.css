@@ -719,3 +719,26 @@ a {
   height: auto;
   border-radius: 21px;
 }
+
+/* the theme switch: the new theme's snapshot is revealed in a circle from the button (theme-toggle.tsx), so the old
+   one stays put underneath instead of the browser's crossfade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
+}
+/* without view transitions (or with reduced motion): colors ease over briefly instead of snapping */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    fill 0.35s ease,
+    stroke 0.35s ease !important;
+}

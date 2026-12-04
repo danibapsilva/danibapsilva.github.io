@@ -29,6 +29,9 @@ export type CaseStudy = {
   /** The project's color: its icon, figures, and its page's accent. */
   tone: string;
   glyph: Glyph;
+  /** The project's own logo, in place of the drawn glyph: `fill` covers the tile (an app icon), else it sits inside
+   * the tile on its color. */
+  mark?: { src: string; fill?: boolean };
   /** A note shown above the write-up (proprietary work, a demo on the way). */
   note?: string;
   /** A live demo on this site, and its public source. */
@@ -122,6 +125,7 @@ export const WORK: CaseStudy[] = [
     slug: "escrow",
     tone: "#10b981",
     glyph: "shield",
+    mark: { src: "/marks/holdfast.svg" },
     title: "Autonomous escrow and blockchain platform",
     blurb:
       "Automated crypto escrow for online communities: $1M+ secured for 10,000+ users.",
@@ -158,6 +162,7 @@ export const WORK: CaseStudy[] = [
     slug: "orbit",
     tone: "#8b5cf6",
     glyph: "orbit",
+    mark: { src: "/marks/orbit.svg", fill: true },
     title: "Orbit",
     blurb:
       "My own phone app, browser extension, and the AI agents behind them: job search, school, money, and health, run by 39 scheduled jobs on AWS.",
