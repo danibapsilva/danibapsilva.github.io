@@ -80,6 +80,7 @@ export const WORK: CaseStudy[] = [
     slug: "payment-engine",
     tone: "#3b6cf6",
     glyph: "card",
+    mark: { src: "/marks/paynways.png", fill: true },
     title: "ISO 8583 payment processing engine",
     blurb:
       "Real-time authorization and batch clearing for four card networks, built from scratch in Java 21.",
