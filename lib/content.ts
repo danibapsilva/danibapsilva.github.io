@@ -183,7 +183,7 @@ export const WORK: CaseStudy[] = [
       "Tailscale",
     ],
     figures: [
-      "129 applications sent by its agent",
+      "230+ applications sent by its agent",
       "39 scheduled jobs on EC2",
       "Nothing sent without my tap",
     ],
@@ -203,7 +203,7 @@ export const WORK: CaseStudy[] = [
     ],
     results: [
       "Runs on its own: morning and evening jobs plus a sync every two minutes, deployed on every push.",
-      "129 applications sent through the agent so far, each one reviewed before it went out.",
+      "230+ applications sent through the agent so far, each one reviewed before it went out.",
     ],
     diagram: "orbit",
     gallery: [
